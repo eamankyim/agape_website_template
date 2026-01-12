@@ -1,0 +1,272 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import AnimatedSection from '../components/AnimatedSection';
+import FadeIn from '../components/FadeIn';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Make a donation to AGAPE LINK INTERNATIONAL. Support our programs in education, healthcare, and economic empowerment. Every contribution makes a difference." />
+    <title>Donate - AGAPE LINK INTERNATIONAL</title>
+  </head>
+  <body>
+    <Header />
+    
+    <main>
+      <!-- Hero -->
+      <section class="relative text-white py-16 overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+          <img 
+            src="/images/Donation.jpg" 
+            alt="Making a difference together" 
+            class="w-full h-full object-cover"
+          />
+          <!-- Overlay -->
+          <div class="absolute inset-0 bg-gradient-to-r from-black/90 to-gray-900/90"></div>
+        </div>
+        <div class="container mx-auto px-4 relative z-10">
+          <AnimatedSection client:load>
+            <h1 class="text-5xl font-bold mb-4">Make a Difference in Ghana</h1>
+          </AnimatedSection>
+          <AnimatedSection client:load delay={0.2}>
+            <p class="text-xl">Your donation transforms lives and builds brighter futures for Ghanaians</p>
+          </AnimatedSection>
+        </div>
+      </section>
+
+      <!-- Donation Form -->
+      <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+          <div class="max-w-4xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12">
+              <!-- Donation Options -->
+              <AnimatedSection client:load direction="right">
+                <div>
+                  <h2 class="text-3xl font-bold mb-6 text-gray-800">Choose Amount</h2>
+                
+                <!-- Quick Amount Buttons -->
+                <div class="grid grid-cols-3 gap-4 mb-6">
+                  <button class="donation-amount bg-gray-50 border-2 border-brand-dark-blue text-brand-dark-blue py-3 rounded-lg font-semibold hover:bg-gray-100 transition" data-amount="25">
+                    ₵25
+                  </button>
+                  <button class="donation-amount bg-gray-50 border-2 border-brand-dark-blue text-brand-dark-blue py-3 rounded-lg font-semibold hover:bg-gray-100 transition" data-amount="50">
+                    ₵50
+                  </button>
+                  <button class="donation-amount bg-gray-50 border-2 border-brand-dark-blue text-brand-dark-blue py-3 rounded-lg font-semibold hover:bg-gray-100 transition" data-amount="100">
+                    ₵100
+                  </button>
+                  <button class="donation-amount bg-gray-50 border-2 border-brand-dark-blue text-brand-dark-blue py-3 rounded-lg font-semibold hover:bg-gray-100 transition" data-amount="250">
+                    ₵250
+                  </button>
+                  <button class="donation-amount bg-gray-50 border-2 border-brand-dark-blue text-brand-dark-blue py-3 rounded-lg font-semibold hover:bg-gray-100 transition" data-amount="500">
+                    ₵500
+                  </button>
+                  <button class="donation-amount bg-gray-50 border-2 border-brand-dark-blue text-brand-dark-blue py-3 rounded-lg font-semibold hover:bg-gray-100 transition" data-amount="1000">
+                    ₵1,000
+                  </button>
+                </div>
+                
+                <!-- Custom Amount -->
+                <div class="mb-6">
+                    <label class="block text-sm font-medium mb-2 text-gray-700">Custom Amount</label>
+                  <div class="flex items-center">
+                    <span class="text-gray-500 mr-2">₵</span>
+                    <input type="number" id="custom-amount" placeholder="Enter amount" class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-brand-dark-blue focus:border-brand-dark-blue" />
+                  </div>
+                </div>
+
+                <!-- Program Selection -->
+                <div class="mb-6">
+                  <label class="block text-sm font-medium mb-2 text-gray-700">Where would you like your donation to go?</label>
+                  <select class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-brand-dark-blue focus:border-brand-dark-blue">
+                    <option>Where most needed</option>
+                    <option>Education Programs</option>
+                    <option>Healthcare Initiatives</option>
+                    <option>Economic Empowerment</option>
+                    <option>Emergency Relief</option>
+                  </select>
+                </div>
+
+                <!-- Monthly Donation Toggle -->
+                <div class="bg-gray-50 p-4 rounded-lg mb-6">
+                  <label class="flex items-center cursor-pointer">
+                    <input type="checkbox" id="monthly-donation" class="mr-3 w-5 h-5 text-brand-dark-blue">
+                    <span class="text-gray-700 font-medium">Make this a monthly donation</span>
+                  </label>
+                </div>
+
+                <!-- Donor Information -->
+                <h3 class="text-xl font-bold mb-4 text-gray-800">Your Information</h3>
+                <div class="space-y-4 mb-6">
+                  <div>
+                    <label class="block text-sm font-medium mb-2 text-gray-700">Full Name</label>
+                    <input type="text" class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-brand-dark-blue focus:border-brand-dark-blue" />
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium mb-2 text-gray-700">Email</label>
+                    <input type="email" class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-brand-dark-blue focus:border-brand-dark-blue" />
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium mb-2 text-gray-700">Phone (Optional)</label>
+                    <input type="tel" class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-brand-dark-blue focus:border-brand-dark-blue" />
+                  </div>
+                </div>
+
+                <!-- Donate Button -->
+                <button class="w-full bg-brand-dark-blue text-white py-4 rounded-lg font-bold text-lg hover:opacity-90 transition">
+                  Donate Now
+                </button>
+                </div>
+              </AnimatedSection>
+
+              <!-- Impact Sidebar -->
+              <AnimatedSection client:load direction="left" delay={0.2}>
+                <div>
+                <div class="bg-gray-50 p-8 rounded-lg sticky top-24">
+                  <h3 class="text-2xl font-bold mb-6 text-gray-800">Your Impact</h3>
+                  
+                  <div class="space-y-6 mb-6">
+                    <div>
+                      <div class="flex items-center mb-2">
+                        <svg class="w-6 h-6 text-black mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                        <span class="font-semibold text-gray-800">₵25 provides</span>
+                      </div>
+                      <p class="text-gray-600 text-sm ml-8">School supplies for one Ghanaian child for a year</p>
+                    </div>
+                    
+                    <div>
+                      <div class="flex items-center mb-2">
+                        <svg class="w-6 h-6 text-black mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                        <span class="font-semibold text-gray-800">₵50 provides</span>
+                      </div>
+                      <p class="text-gray-600 text-sm ml-8">Essential medical care for a Ghanaian family</p>
+                    </div>
+                    
+                    <div>
+                      <div class="flex items-center mb-2">
+                        <svg class="w-6 h-6 text-black mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                        <span class="font-semibold text-gray-800">₵100 provides</span>
+                      </div>
+                      <p class="text-gray-600 text-sm ml-8">Seed funding for a Ghanaian small business startup</p>
+                    </div>
+                  </div>
+
+                  <div class="border-t pt-6">
+                    <p class="text-sm text-gray-600 mb-4">
+                      <span class="font-bold">80%</span> of every donation goes directly to programs. 
+                      We're committed to transparency and efficiency.
+                    </p>
+                    <p class="text-xs text-gray-500">
+                      Donations are tax-deductible. You'll receive a receipt via email.
+                    </p>
+                  </div>
+                </div>
+                </div>
+              </AnimatedSection>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Other Ways to Give -->
+      <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+          <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">Other Ways to Give</h2>
+          <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            <div class="bg-white p-6 rounded-lg border border-[#F4F4F4] text-center">
+              <div class="bg-gray-100 w-16 h-16 rounded-full border border-gray-300 flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold mb-3 text-gray-800">Corporate Partnership</h3>
+              <p class="text-gray-600 mb-4 text-sm">
+                Partner with us to create meaningful social impact and engage your employees.
+              </p>
+              <a href="/contact" class="text-black font-semibold hover:text-black">Learn More →</a>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg border border-[#F4F4F4] text-center">
+              <div class="bg-gray-100 w-16 h-16 rounded-full border border-gray-300 flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold mb-3 text-gray-800">Planned Giving</h3>
+              <p class="text-gray-600 mb-4 text-sm">
+                Include AGAPE LINK INTERNATIONAL in your estate planning or create a lasting legacy.
+              </p>
+              <a href="/contact" class="text-black font-semibold hover:text-black">Learn More →</a>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg border border-[#F4F4F4] text-center">
+              <div class="bg-gray-100 w-16 h-16 rounded-full border border-gray-300 flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"></path>
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold mb-3 text-gray-800">Fundraise</h3>
+              <p class="text-gray-600 mb-4 text-sm">
+                Start your own fundraiser and mobilize your network to support our cause.
+              </p>
+              <a href="/get-involved" class="text-black font-semibold hover:text-black">Learn More →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <Footer />
+  </body>
+</html>
+
+<script>
+  // Donation amount selection
+  document.querySelectorAll('.donation-amount').forEach(button => {
+    button.addEventListener('click', function() {
+      document.querySelectorAll('.donation-amount').forEach(btn => {
+        btn.classList.remove('bg-brand-dark-blue', 'text-white');
+        btn.classList.add('bg-gray-50', 'border-brand-dark-blue', 'text-brand-dark-blue');
+      });
+      this.classList.remove('bg-gray-50', 'border-brand-dark-blue', 'text-brand-dark-blue');
+      this.classList.add('bg-brand-dark-blue', 'text-white', 'border-brand-dark-blue');
+      document.getElementById('custom-amount').value = this.dataset.amount;
+    });
+  });
+
+  document.getElementById('custom-amount')?.addEventListener('input', function() {
+    document.querySelectorAll('.donation-amount').forEach(btn => {
+      btn.classList.remove('bg-brand-dark-blue', 'text-white');
+      btn.classList.add('bg-gray-50', 'border-brand-dark-blue', 'text-brand-dark-blue');
+    });
+  });
+</script>
+
+<style>
+  html {
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  main {
+    flex: 1;
+  }
+</style>
+
