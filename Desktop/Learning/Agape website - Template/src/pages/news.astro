@@ -1,0 +1,213 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import AnimatedSection from '../components/AnimatedSection';
+import StaggerContainer from '../components/StaggerContainer';
+import StaggerItem from '../components/StaggerItem';
+import ScaleOnHover from '../components/ScaleOnHover';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Stay updated with Digital Bridge Foundation news, success stories, program updates, and impact reports." />
+    <title>Media - Digital Bridge Foundation</title>
+  </head>
+  <body>
+    <Header />
+    
+    <main>
+      <!-- TOP NEWS Section -->
+      <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+          <div class="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
+            <!-- Left Column - Main News Story -->
+            <AnimatedSection client:load direction="right">
+              <div>
+                <div class="flex items-center gap-3 mb-6">
+                  <div class="h-0.5 w-8 bg-brand-dark-blue"></div>
+                  <span class="text-gray-500 uppercase text-sm tracking-wide">TOP NEWS</span>
+                </div>
+                <h1 class="text-4xl md:text-5xl font-bold mb-6 text-brand-dark-blue leading-tight">
+                  Our goal is to provide inclusive care for children with special needs
+                </h1>
+                <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                  Aenean faucibus nibh et justo cursus id rutrum lorem imperdiet. Nunc ut sem vitae risus tristique posuere.
+                </p>
+                <ScaleOnHover client:load>
+                  <a href="#" class="bg-brand-teal text-white px-8 py-3 rounded font-semibold hover:opacity-90 transition inline-block">
+                    Read more
+                  </a>
+                </ScaleOnHover>
+              </div>
+            </AnimatedSection>
+            
+            <!-- Right Column - Three News Cards -->
+            <AnimatedSection client:load direction="left" delay={0.2}>
+              <div class="space-y-6">
+                <!-- News Card 1: Autism care day -->
+                <div class="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition">
+                  <div class="grid md:grid-cols-2 gap-4">
+                    <div class="relative h-32 md:h-full aspect-square">
+                      <img 
+                        src="/images/hero banner backgorund image.png" 
+                        alt="Autism awareness" 
+                        class="w-full h-full object-cover"
+                      />
+                    </div>
+                    <div class="p-6 flex flex-col justify-center">
+                      <h3 class="text-xl font-bold mb-2 text-brand-dark-blue">Autism care day</h3>
+                      <div class="text-sm text-gray-500 mb-3">15th Nov 2022</div>
+                      <p class="text-gray-600 text-sm leading-relaxed">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- News Card 2: Down syndrome outreach -->
+                <div class="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition">
+                  <div class="grid md:grid-cols-2 gap-4">
+                    <div class="relative h-32 md:h-full aspect-square">
+                      <img 
+                        src="/images/hero banner backgorund image.png" 
+                        alt="Child with headphones" 
+                        class="w-full h-full object-cover"
+                      />
+                    </div>
+                    <div class="p-6 flex flex-col justify-center">
+                      <h3 class="text-xl font-bold mb-2 text-brand-dark-blue">Down syndrome outreach</h3>
+                      <div class="text-sm text-gray-500 mb-3">15th Nov 2022</div>
+                      <p class="text-gray-600 text-sm leading-relaxed">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- News Card 3: Caring for children with cerebral palsy -->
+                <div class="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition">
+                  <div class="grid md:grid-cols-2 gap-4">
+                    <div class="relative h-32 md:h-full aspect-square">
+                      <img 
+                        src="/images/hero banner backgorund image.png" 
+                        alt="Child with mobility aid" 
+                        class="w-full h-full object-cover"
+                      />
+                    </div>
+                    <div class="p-6 flex flex-col justify-center">
+                      <h3 class="text-xl font-bold mb-2 text-brand-dark-blue">Caring for children with cerebral palsy</h3>
+                      <div class="text-sm text-gray-500 mb-3">15th Nov 2022</div>
+                      <p class="text-gray-600 text-sm leading-relaxed">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </AnimatedSection>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mission Statement Banner -->
+      <section class="py-20 relative text-white overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+          <img 
+            src="/images/hero banner backgorund image.png" 
+            alt="Children smiling" 
+            class="w-full h-full object-cover"
+          />
+          <!-- Overlay -->
+          <div class="absolute inset-0 bg-brand-dark-blue/90"></div>
+        </div>
+        <div class="container mx-auto px-4 text-center relative z-10">
+          <AnimatedSection client:load>
+            <h2 class="text-4xl md:text-5xl font-bold mb-8 max-w-4xl mx-auto leading-tight">
+              We are on a mission to alleviate poverty by equipping young people with skills and opportunities 
+              to support their families and uplift their communities.
+            </h2>
+          </AnimatedSection>
+          <AnimatedSection client:load delay={0.2}>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+              <ScaleOnHover client:load>
+                <a href="/get-involved" class="bg-brand-teal text-white px-8 py-4 rounded font-bold text-lg hover:opacity-90 transition inline-block">
+                  Get trained
+                </a>
+              </ScaleOnHover>
+              <ScaleOnHover client:load>
+                <a href="/donate" class="bg-white text-brand-dark-blue px-8 py-4 rounded font-bold text-lg hover:bg-gray-100 transition border-2 border-white inline-block">
+                  Support us
+                </a>
+              </ScaleOnHover>
+            </div>
+          </AnimatedSection>
+        </div>
+      </section>
+
+      <!-- Our Events Section -->
+      <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+          <AnimatedSection client:load>
+            <h2 class="text-4xl font-bold mb-12 text-brand-dark-blue">Our Events</h2>
+          </AnimatedSection>
+          
+          <StaggerContainer client:load className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <StaggerItem client:load>
+              <div class="bg-brand-teal text-white rounded-lg p-8 h-full flex flex-col justify-between">
+                <div>
+                  <div class="text-5xl font-bold mb-2">13 JAN</div>
+                  <div class="text-sm uppercase tracking-wide mb-4 opacity-90">NEXT EVENTS</div>
+                  <h3 class="text-2xl font-bold mb-4">Digital Skills Bootcamp</h3>
+                </div>
+                <div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition cursor-pointer">
+                  <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                  </svg>
+                </div>
+              </div>
+            </StaggerItem>
+            
+            <StaggerItem client:load>
+              <div class="bg-brand-teal text-white rounded-lg p-8 h-full flex flex-col justify-between">
+                <div>
+                  <div class="text-5xl font-bold mb-2">17 APR</div>
+                  <div class="text-sm uppercase tracking-wide mb-4 opacity-90">NEXT EVENTS</div>
+                  <h3 class="text-2xl font-bold mb-4">Digital Bridge Job Placement Fair</h3>
+                </div>
+                <div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition cursor-pointer">
+                  <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                  </svg>
+                </div>
+              </div>
+            </StaggerItem>
+          </StaggerContainer>
+        </div>
+      </section>
+    </main>
+
+    <Footer />
+  </body>
+</html>
+
+<style>
+  html {
+    font-family: system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  main {
+    flex: 1;
+  }
+</style>

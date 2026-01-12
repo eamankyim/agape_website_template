@@ -1,0 +1,180 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import AnimatedSection from '../components/AnimatedSection';
+import StaggerContainer from '../components/StaggerContainer';
+import StaggerItem from '../components/StaggerItem';
+import ScaleOnHover from '../components/ScaleOnHover';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Learn what Digital Bridge Foundation does - empowering youth and transforming businesses through digital skills training and support." />
+    <title>What We Do - Digital Bridge Foundation</title>
+  </head>
+  <body>
+    <Header />
+    
+    <main>
+      <!-- WHAT WE DO - Empowering Youth & Transforming Businesses -->
+      <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+          <div class="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
+            <AnimatedSection client:load direction="right">
+              <div>
+                <div class="flex items-center gap-3 mb-6">
+                  <div class="h-0.5 w-8 bg-brand-dark-blue"></div>
+                  <span class="text-gray-500 uppercase text-sm tracking-wide">WHAT WE DO</span>
+                </div>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-8 text-brand-dark-blue leading-tight">
+                  Empowering<br/>Youth &<br/>Transforming<br/>Businesses
+                </h1>
+                <p class="text-lg text-gray-600 leading-relaxed">
+                  At Digital Bridge, we equip young people with in-demand digital skills and connect them to job opportunities 
+                  while supporting small businesses in their digital transformation. Through training, mentorship, and strategic 
+                  partnerships, we create a sustainable ecosystem where both individuals and businesses thrive.
+                </p>
+              </div>
+            </AnimatedSection>
+            
+            <AnimatedSection client:load direction="left" delay={0.2}>
+              <div class="relative rounded-lg overflow-hidden aspect-square">
+                <img 
+                  src="/images/What We do.jpg" 
+                  alt="Smiling children making peace signs" 
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </AnimatedSection>
+          </div>
+        </div>
+      </section>
+
+      <!-- What we do for our kids with special needs -->
+      <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+          <div class="max-w-6xl mx-auto">
+            <AnimatedSection client:load>
+              <h2 class="text-4xl md:text-5xl font-bold mb-12 text-brand-dark-blue">What we do for our kids with special needs</h2>
+            </AnimatedSection>
+            
+            <StaggerContainer client:load className="grid md:grid-cols-2 gap-8">
+              <!-- Family support -->
+              <StaggerItem client:load>
+                <div class="bg-white p-8 rounded-lg border border-gray-200 h-full">
+                  <div class="w-12 h-12 bg-brand-teal/10 rounded-lg flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6 text-brand-dark-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                    </svg>
+                  </div>
+                  <h3 class="text-2xl font-bold mb-4 text-brand-dark-blue">Family support</h3>
+                  <p class="text-gray-600 leading-relaxed">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique.
+                  </p>
+                </div>
+              </StaggerItem>
+              
+              <!-- Health benefits -->
+              <StaggerItem client:load>
+                <div class="bg-white p-8 rounded-lg border border-gray-200 h-full">
+                  <div class="w-12 h-12 bg-brand-teal/10 rounded-lg flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6 text-brand-dark-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                    </svg>
+                  </div>
+                  <h3 class="text-2xl font-bold mb-4 text-brand-dark-blue">Health benefits</h3>
+                  <p class="text-gray-600 leading-relaxed">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique.
+                  </p>
+                </div>
+              </StaggerItem>
+              
+              <!-- Education -->
+              <StaggerItem client:load>
+                <div class="bg-white p-8 rounded-lg border border-gray-200 h-full">
+                  <div class="w-12 h-12 bg-brand-teal/10 rounded-lg flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6 text-brand-dark-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                  </div>
+                  <h3 class="text-2xl font-bold mb-4 text-brand-dark-blue">Education</h3>
+                  <p class="text-gray-600 leading-relaxed">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique.
+                  </p>
+                </div>
+              </StaggerItem>
+              
+              <!-- Basic amenities -->
+              <StaggerItem client:load>
+                <div class="bg-white p-8 rounded-lg border border-gray-200 h-full">
+                  <div class="w-12 h-12 bg-brand-teal/10 rounded-lg flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6 text-brand-dark-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                    </svg>
+                  </div>
+                  <h3 class="text-2xl font-bold mb-4 text-brand-dark-blue">Basic amenities</h3>
+                  <p class="text-gray-600 leading-relaxed">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique.
+                  </p>
+                </div>
+              </StaggerItem>
+              
+              <!-- Therapy -->
+              <StaggerItem client:load>
+                <div class="bg-white p-8 rounded-lg border border-gray-200 h-full">
+                  <div class="w-12 h-12 bg-brand-teal/10 rounded-lg flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6 text-brand-dark-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                    </svg>
+                  </div>
+                  <h3 class="text-2xl font-bold mb-4 text-brand-dark-blue">Therapy</h3>
+                  <p class="text-gray-600 leading-relaxed">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique.
+                  </p>
+                </div>
+              </StaggerItem>
+              
+              <!-- Public outreach -->
+              <StaggerItem client:load>
+                <div class="bg-white p-8 rounded-lg border border-gray-200 h-full">
+                  <div class="w-12 h-12 bg-brand-teal/10 rounded-lg flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6 text-brand-dark-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                    </svg>
+                  </div>
+                  <h3 class="text-2xl font-bold mb-4 text-brand-dark-blue">Public outreach</h3>
+                  <p class="text-gray-600 leading-relaxed">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique.
+                  </p>
+                </div>
+              </StaggerItem>
+            </StaggerContainer>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <Footer />
+  </body>
+</html>
+
+<style>
+  html {
+    font-family: system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  main {
+    flex: 1;
+  }
+</style>
