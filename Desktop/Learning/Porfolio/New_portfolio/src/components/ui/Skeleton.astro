@@ -1,0 +1,57 @@
+---
+interface Props {
+  variant?: 'text' | 'title' | 'image' | 'card';
+  lines?: number;
+  width?: string;
+}
+
+const { variant = 'text', lines = 3, width = '100%' } = Astro.props;
+---
+
+{variant === 'text' && (
+  <div class="skeleton-container">
+    {Array.from({ length: lines }).map((_, i) => (
+      <div
+        class="skeleton skeleton-text"
+        style={i === lines - 1 ? `width: ${width}` : 'width: 100%'}
+      />
+    ))}
+  </div>
+)}
+
+{variant === 'title' && (
+  <div class="skeleton skeleton-title" style={`width: ${width}`} />
+)}
+
+{variant === 'image' && <div class="skeleton skeleton-image" />}
+
+{variant === 'card' && (
+  <div class="skeleton-card">
+    <div class="skeleton skeleton-image" />
+    <div class="skeleton-content">
+      <div class="skeleton skeleton-title" style="width: 60%" />
+      {Array.from({ length: 3 }).map(() => (
+        <div class="skeleton skeleton-text" />
+      ))}
+    </div>
+  </div>
+)}
+
+<style>
+  .skeleton-container {
+    width: 100%;
+  }
+
+  .skeleton-card {
+    background-color: var(--color-surface-elevated);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+  }
+
+  .skeleton-content {
+    padding: var(--space-6);
+  }
+</style>
+
+

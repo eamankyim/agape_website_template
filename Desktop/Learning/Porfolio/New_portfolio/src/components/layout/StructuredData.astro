@@ -1,0 +1,53 @@
+---
+interface Props {
+  type: 'Person' | 'WebSite' | 'Portfolio';
+  data?: Record<string, any>;
+}
+
+const { type, data = {} } = Astro.props;
+
+let structuredData: Record<string, any> = {
+  '@context': 'https://schema.org',
+  '@type': type,
+};
+
+if (type === 'Person') {
+  structuredData = {
+    ...structuredData,
+    name: data.name || 'Eric Amankyim',
+    jobTitle: data.jobTitle || 'UX/UI Designer & Fullstack Developer',
+    email: data.email || 'eamankyim@gmail.com',
+    telephone: data.telephone || '+233 555 155 972',
+    url: data.url || 'https://ericamankyim.com',
+    sameAs: data.sameAs || [
+      'https://www.linkedin.com/in/eric-amankyim',
+    ],
+  };
+} else if (type === 'WebSite') {
+  structuredData = {
+    ...structuredData,
+    name: data.name || 'Eric Amankyim - Portfolio',
+    url: data.url || 'https://ericamankyim.com',
+    description:
+      data.description ||
+      'UX/UI Designer & Fullstack Developer portfolio showcasing design thinking and technical expertise.',
+  };
+} else if (type === 'Portfolio') {
+  structuredData = {
+    ...structuredData,
+    name: data.name || 'Portfolio',
+    description: data.description || '',
+    creator: {
+      '@type': 'Person',
+      name: data.creatorName || 'Eric Amankyim',
+    },
+  };
+}
+---
+
+<script
+  type="application/ld+json"
+  set:html={JSON.stringify(structuredData)}
+></script>
+
+

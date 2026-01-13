@@ -1,0 +1,108 @@
+---
+import Layout from '../../components/layout/Layout.astro';
+import ProjectCard from '../../components/ui/ProjectCard.astro';
+import ProjectFilter from '../../components/ui/ProjectFilter.astro';
+import { getCollection } from 'astro:content';
+
+const projects = await getCollection('projects');
+const sortedProjects = projects.sort((a, b) => b.data.year - a.data.year);
+
+// Get tag from URL query params
+const url = Astro.url;
+const tagParam = url.searchParams.get('tag');
+---
+
+<Layout
+  title="All Work - Eric Amankyim"
+  description="Complete portfolio of UX/UI design and development projects by Eric Amankyim."
+>
+  <section class="work-listing">
+    <div class="container">
+      <div class="page-header">
+        <h1 class="page-title">All Projects</h1>
+        <p class="page-description">
+          A collection of projects where I've combined UX strategy, design, and
+          development to deliver impactful solutions.
+        </p>
+      </div>
+
+      <ProjectFilter currentTag={tagParam || undefined} />
+
+      <div class="projects-grid">
+        {sortedProjects.map((project) => (
+          <ProjectCard project={project} />
+        ))}
+      </div>
+
+      <div class="back-link">
+        <a href="/" class="back-button">← Back to Home</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .work-listing {
+    padding: var(--space-16) var(--space-4) var(--space-12);
+  }
+
+  @media (min-width: 768px) {
+    .work-listing {
+      padding: var(--space-20) var(--space-6) var(--space-16);
+    }
+  }
+
+  .page-header {
+    max-width: 700px;
+    margin: 0 auto var(--space-12);
+    text-align: center;
+  }
+
+  .page-title {
+    font-size: var(--font-size-5xl);
+    margin-bottom: var(--space-4);
+  }
+
+  .page-description {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+    line-height: var(--leading-relaxed);
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+    margin-bottom: var(--space-12);
+  }
+
+  @media (min-width: 768px) {
+    .projects-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .projects-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .back-link {
+    text-align: center;
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .back-button {
+    display: inline-block;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-lg);
+    transition: color var(--transition-base);
+  }
+
+  .back-button:hover {
+    color: var(--color-text-primary);
+  }
+</style>
+

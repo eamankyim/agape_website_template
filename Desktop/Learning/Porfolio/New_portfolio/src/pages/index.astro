@@ -1,0 +1,259 @@
+---
+import Layout from '../components/layout/Layout.astro';
+import ProjectCard from '../components/ui/ProjectCard.astro';
+import ProjectSlider from '../components/portfolio/ProjectSlider.astro';
+import Button from '../components/ui/Button.astro';
+import { getCollection } from 'astro:content';
+
+const projects = await getCollection('projects');
+const featuredProjects = projects
+  .filter((p) => p.data.featured)
+  .sort((a, b) => b.data.year - a.data.year);
+---
+
+<Layout
+  title="Eric Amankyim - UX/UI Designer & Fullstack Developer"
+  description="UX/UI Designer & Fullstack Developer combining design thinking with technical expertise to build user-centered products. 5+ years of experience delivering scalable solutions."
+>
+  <!-- Hero Slider -->
+  <section class="hero-section">
+    <ProjectSlider projects={featuredProjects} autoplay={true} interval={5000} />
+  </section>
+
+  <!-- Featured Work Section -->
+  <section class="work-section" id="work">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">All Projects</h2>
+        <p class="section-description">
+          Explore all projects where I've combined UX strategy, design, and development to
+          deliver impactful solutions.
+        </p>
+      </div>
+      <div class="projects-grid animate-stagger">
+        {featuredProjects.map((project) => (
+          <ProjectCard project={project} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about-section">
+    <div class="container">
+      <div class="about-content">
+        <div class="about-text">
+          <h2 class="section-title">About Me</h2>
+          <div class="about-description">
+            <p>
+              I'm a UX/UI Designer and Fullstack Developer with over 5 years of
+              experience building scalable, user-centered products. My career
+              began as an AI Engineer, where I built intelligent systems and
+              automated infrastructure. This technical foundation, combined with
+              my passion for design, allows me to bridge the gap between
+              beautiful interfaces and robust technical implementation.
+            </p>
+            <p>
+              What sets me apart is my ability to own projects end-to-end — from
+              initial UX research and Figma prototypes to backend architecture
+              and deployment. I understand the full product lifecycle, which
+              means I can make design decisions that are both user-centered and
+              technically feasible.
+            </p>
+            <p>
+              I've led UX strategy for platforms serving thousands of users,
+              built complete web applications as the sole designer and
+              developer, and architected systems using modern technologies like
+              PostgreSQL, Redis, RabbitMQ, and Docker. My work has been adopted
+              by organizations like the Ghana Highway Authority and has
+              impacted over 1,000 users.
+            </p>
+          </div>
+          <div class="skills">
+            <h3>Core Skills</h3>
+            <div class="skills-grid">
+              <div class="skill-category">
+                <h4>Design</h4>
+                <ul>
+                  <li>UX Research & Strategy</li>
+                  <li>UI Design (Figma)</li>
+                  <li>Design Systems</li>
+                  <li>Prototyping</li>
+                </ul>
+              </div>
+              <div class="skill-category">
+                <h4>Frontend</h4>
+                <ul>
+                  <li>Vue.js, React</li>
+                  <li>TypeScript</li>
+                  <li>Responsive Design</li>
+                  <li>Performance Optimization</li>
+                </ul>
+              </div>
+              <div class="skill-category">
+                <h4>Backend</h4>
+                <ul>
+                  <li>Node.js</li>
+                  <li>PostgreSQL, Prisma</li>
+                  <li>Microservices Architecture</li>
+                  <li>API Design</li>
+                </ul>
+              </div>
+              <div class="skill-category">
+                <h4>Infrastructure</h4>
+                <ul>
+                  <li>Docker</li>
+                  <li>Redis, RabbitMQ</li>
+                  <li>AWS</li>
+                  <li>CI/CD</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="about-cta">
+            <Button href="/about" variant="outline" size="md">
+              Learn More About Me →
+            </Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  /* Hero Section */
+  .hero-section {
+    width: 100%;
+  }
+
+  /* Work Section */
+  .work-section {
+    padding: var(--space-16) var(--space-4);
+  }
+
+  @media (min-width: 768px) {
+    .work-section {
+      padding: var(--space-20) var(--space-6);
+    }
+  }
+
+  .section-header {
+    max-width: 700px;
+    margin: 0 auto var(--space-12);
+    text-align: center;
+  }
+
+  .section-title {
+    font-size: var(--font-size-4xl);
+    margin-bottom: var(--space-4);
+  }
+
+  .section-description {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+    line-height: var(--leading-relaxed);
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  @media (min-width: 768px) {
+    .projects-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .projects-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* About Section */
+  .about-section {
+    padding: var(--space-16) var(--space-4);
+    background-color: var(--color-surface);
+  }
+
+  @media (min-width: 768px) {
+    .about-section {
+      padding: var(--space-20) var(--space-6);
+    }
+  }
+
+  .about-content {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .about-description p {
+    margin-bottom: var(--space-6);
+    font-size: var(--font-size-lg);
+    line-height: var(--leading-relaxed);
+    color: var(--color-text-secondary);
+  }
+
+  .skills {
+    margin-top: var(--space-12);
+  }
+
+  .skills h3 {
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--space-6);
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 768px) {
+    .skills-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .skill-category h4 {
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--space-3);
+    color: var(--color-text-primary);
+  }
+
+  .skill-category ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .skill-category li {
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-2);
+    padding-left: var(--space-4);
+    position: relative;
+  }
+
+  .skill-category li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--color-text-primary);
+  }
+
+  .about-cta {
+    text-align: center;
+    margin-top: var(--space-8);
+  }
+
+  .cta-actions {
+    display: flex;
+    gap: var(--space-4);
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+</style>
+

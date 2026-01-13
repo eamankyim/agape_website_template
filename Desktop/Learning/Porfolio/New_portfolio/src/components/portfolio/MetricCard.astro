@@ -1,0 +1,55 @@
+---
+interface Props {
+  metric: string;
+  label: string;
+  description?: string;
+  icon?: string;
+}
+
+const { metric, label, description, icon } = Astro.props;
+---
+
+<div class="metric-card">
+  {icon && <div class="metric-icon">{icon}</div>}
+  <div class="metric-value">{metric}</div>
+  <div class="metric-label">{label}</div>
+  {description && <p class="metric-description">{description}</p>}
+</div>
+
+<style>
+  .metric-card {
+    padding: var(--space-6);
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    border: 2px solid var(--color-text-primary);
+  }
+
+  .metric-icon {
+    font-size: var(--font-size-3xl);
+    margin-bottom: var(--space-3);
+  }
+
+  .metric-value {
+    font-size: var(--font-size-4xl);
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-2);
+    line-height: var(--leading-tight);
+  }
+
+  .metric-label {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-2);
+  }
+
+  .metric-description {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin: var(--space-2) 0 0;
+    line-height: var(--leading-relaxed);
+  }
+</style>
+

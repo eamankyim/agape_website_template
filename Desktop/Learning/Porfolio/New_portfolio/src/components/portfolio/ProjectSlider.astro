@@ -1,0 +1,558 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Button from '../ui/Button.astro';
+
+interface Props {
+  projects?: CollectionEntry<'projects'>[];
+  autoplay?: boolean;
+  interval?: number;
+}
+
+let { projects, autoplay = true, interval = 5000 } = Astro.props;
+
+if (!projects) {
+  const allProjects = await getCollection('projects');
+  projects = allProjects
+    .filter((p) => p.data.featured)
+    .sort((a, b) => b.data.year - a.data.year)
+    .slice(0, 5);
+}
+
+const projectData = projects.map((p) => ({
+  slug: p.slug,
+  data: p.data,
+}));
+---
+
+<div class="project-slider" data-autoplay={autoplay} data-interval={interval}>
+  <div class="slider-container">
+    <div class="slider-track" id="slider-track">
+      {projectData.map((project, index) => (
+        <div
+          class={`slide ${index === 0 ? 'active' : ''}`}
+          data-slide={index}
+        >
+          <div class="slide-content">
+            <div class="slide-text">
+              <div class="slide-meta">
+                <span class="slide-company">{project.data.company}</span>
+                <span class="slide-year">{project.data.year}</span>
+              </div>
+              <h1 class="slide-title">{project.data.title}</h1>
+              <p class="slide-role">Role: {project.data.role}</p>
+              <p class="slide-summary">{project.data.summary}</p>
+              {project.data.impact && (
+                <div class="slide-impact">
+                  <div class="impact-chips">
+                    {project.data.impact.metric && (
+                      <span class="impact-chip">{project.data.impact.metric}</span>
+                    )}
+                    {project.data.impact.description && (
+                      <span class="impact-chip">{project.data.impact.description}</span>
+                    )}
+                  </div>
+                </div>
+              )}
+              <div class="slide-actions">
+                <Button href={`/work/${project.slug}`} variant="primary" size="md">
+                  View Case Study →
+                </Button>
+                {project.data.website && (
+                  <Button
+                    href={project.data.website}
+                    variant="outline"
+                    size="md"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Website
+                  </Button>
+                )}
+                {project.data.webApp && (
+                  <Button
+                    href={project.data.webApp}
+                    variant="outline"
+                    size="md"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Web App
+                  </Button>
+                )}
+                {project.data.mobileApp && (
+                  <Button
+                    href={project.data.mobileApp}
+                    variant="outline"
+                    size="md"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Mobile App
+                  </Button>
+                )}
+              </div>
+            </div>
+            {project.data.thumbnail && (
+              <div class="slide-image">
+                <img
+                  src={project.data.thumbnail}
+                  alt={`${project.data.title} project image`}
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                />
+              </div>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Navigation Arrows -->
+    <button
+      class="slider-nav slider-prev"
+      aria-label="Previous project"
+      id="slider-prev"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M19 12H5M12 19l-7-7 7-7" />
+      </svg>
+    </button>
+    <button
+      class="slider-nav slider-next"
+      aria-label="Next project"
+      id="slider-next"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M5 12h14M12 5l7 7-7 7" />
+      </svg>
+    </button>
+
+    <!-- Dots Indicator -->
+    <div class="slider-dots" id="slider-dots">
+      {projectData.map((_, index) => (
+        <button
+          class={`dot ${index === 0 ? 'active' : ''}`}
+          data-slide={index}
+          aria-label={`Go to slide ${index + 1}`}
+        ></button>
+      ))}
+    </div>
+  </div>
+</div>
+
+<script>
+  (function initSlider() {
+    const slider = document.querySelector('.project-slider');
+    if (!slider) return;
+
+    const track = document.getElementById('slider-track');
+    const prevBtn = document.getElementById('slider-prev');
+    const nextBtn = document.getElementById('slider-next');
+    const dots = document.querySelectorAll('.dot');
+    const slides = document.querySelectorAll('.slide');
+
+    if (!track || !prevBtn || !nextBtn || slides.length === 0) return;
+
+    let currentSlide = 0;
+    const totalSlides = slides.length;
+    const autoplayEnabled = slider.dataset.autoplay === 'true';
+    const interval = parseInt(slider.dataset.interval || '5000', 10);
+    let autoplayTimer: number | null = null;
+
+    function showSlide(index: number) {
+      // Remove active class from all slides and dots
+      slides.forEach((slide) => slide.classList.remove('active'));
+      dots.forEach((dot) => dot.classList.remove('active'));
+
+      // Add active class to current slide and dot
+      slides[index].classList.add('active');
+      if (dots[index]) dots[index].classList.add('active');
+
+      currentSlide = index;
+    }
+
+    function nextSlide() {
+      const next = (currentSlide + 1) % totalSlides;
+      showSlide(next);
+      resetAutoplay();
+    }
+
+    function prevSlide() {
+      const prev = (currentSlide - 1 + totalSlides) % totalSlides;
+      showSlide(prev);
+      resetAutoplay();
+    }
+
+    function goToSlide(index: number) {
+      if (index >= 0 && index < totalSlides) {
+        showSlide(index);
+        resetAutoplay();
+      }
+    }
+
+    function startAutoplay() {
+      if (!autoplayEnabled) return;
+      autoplayTimer = window.setInterval(nextSlide, interval);
+    }
+
+    function stopAutoplay() {
+      if (autoplayTimer) {
+        clearInterval(autoplayTimer);
+        autoplayTimer = null;
+      }
+    }
+
+    function resetAutoplay() {
+      stopAutoplay();
+      startAutoplay();
+    }
+
+    // Event listeners
+    nextBtn.addEventListener('click', nextSlide);
+    prevBtn.addEventListener('click', prevSlide);
+
+    dots.forEach((dot, index) => {
+      dot.addEventListener('click', () => goToSlide(index));
+    });
+
+    // Keyboard navigation
+    slider.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        nextSlide();
+      }
+    });
+
+    // Pause on hover
+    slider.addEventListener('mouseenter', stopAutoplay);
+    slider.addEventListener('mouseleave', startAutoplay);
+
+    // Touch/swipe support
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    slider.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    });
+
+    slider.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipe();
+    });
+
+    function handleSwipe() {
+      const swipeThreshold = 50;
+      const diff = touchStartX - touchEndX;
+
+      if (Math.abs(diff) > swipeThreshold) {
+        if (diff > 0) {
+          nextSlide();
+        } else {
+          prevSlide();
+        }
+      }
+    }
+
+    // Initialize
+    showSlide(0);
+    startAutoplay();
+
+    // Cleanup on page unload
+    window.addEventListener('beforeunload', stopAutoplay);
+  })();
+</script>
+
+<style>
+  .project-slider {
+    position: relative;
+    width: 100%;
+    min-height: 600px;
+    overflow: hidden;
+    background-color: var(--color-background);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  @media (min-width: 768px) {
+    .project-slider {
+      min-height: 700px;
+    }
+  }
+
+  .slider-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .slider-track {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s cubic-bezier(0.4, 0.0, 0.2, 1),
+      visibility 0.6s;
+    display: flex;
+    align-items: center;
+    padding: var(--space-16) var(--space-4);
+  }
+
+  @media (min-width: 768px) {
+    .slide {
+      padding: var(--space-24) var(--space-6);
+    }
+  }
+
+  .slide.active {
+    opacity: 1;
+    visibility: visible;
+    position: relative;
+  }
+
+  .slide-content {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+    align-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    .slide-content {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-12);
+    }
+  }
+
+  .slide-text {
+    order: 2;
+  }
+
+  @media (min-width: 1024px) {
+    .slide-text {
+      order: 1;
+    }
+  }
+
+  .slide-meta {
+    display: flex;
+    gap: var(--space-4);
+    margin-bottom: var(--space-4);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-tertiary);
+  }
+
+  .slide-title {
+    font-size: var(--font-size-4xl);
+    margin-bottom: var(--space-4);
+    line-height: var(--leading-tight);
+    color: var(--color-text-primary);
+  }
+
+  @media (min-width: 768px) {
+    .slide-title {
+      font-size: var(--font-size-5xl);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .slide-title {
+      font-size: var(--font-size-6xl);
+    }
+  }
+
+  .slide-role {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-4);
+  }
+
+  .slide-summary {
+    font-size: var(--font-size-xl);
+    color: var(--color-text-secondary);
+    line-height: var(--leading-relaxed);
+    margin-bottom: var(--space-6);
+  }
+
+  .slide-impact {
+    margin-bottom: var(--space-8);
+  }
+
+  .impact-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .impact-chip {
+    display: inline-block;
+    padding: var(--space-2) var(--space-4);
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-text-primary);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+  }
+
+  .slide-actions {
+    display: flex;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+  }
+
+  .slide-image {
+    order: 1;
+    width: 100%;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+  }
+
+  @media (min-width: 1024px) {
+    .slide-image {
+      order: 2;
+    }
+  }
+
+  .slide-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  /* Navigation Arrows */
+  .slider-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-background);
+    border: 2px solid var(--color-text-primary);
+    border-radius: var(--radius-full);
+    color: var(--color-text-primary);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    opacity: 0.8;
+  }
+
+  .slider-nav:hover {
+    opacity: 1;
+    background-color: var(--color-text-primary);
+    color: var(--color-background);
+    transform: translateY(-50%) scale(1.1);
+  }
+
+  .slider-nav:focus-visible {
+    outline: 2px solid var(--color-text-primary);
+    outline-offset: 2px;
+    opacity: 1;
+  }
+
+  .slider-prev {
+    left: var(--space-4);
+  }
+
+  @media (min-width: 768px) {
+    .slider-prev {
+      left: var(--space-6);
+    }
+  }
+
+  .slider-next {
+    right: var(--space-4);
+  }
+
+  @media (min-width: 768px) {
+    .slider-next {
+      right: var(--space-6);
+    }
+  }
+
+  /* Dots Indicator */
+  .slider-dots {
+    position: absolute;
+    bottom: var(--space-6);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: var(--space-2);
+    z-index: 10;
+  }
+
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: var(--radius-full);
+    border: 2px solid var(--color-text-primary);
+    background-color: transparent;
+    cursor: pointer;
+    transition: all var(--transition-base);
+    padding: 0;
+  }
+
+  .dot:hover {
+    background-color: var(--color-text-secondary);
+  }
+
+  .dot.active {
+    background-color: var(--color-text-primary);
+  }
+
+  .dot:focus-visible {
+    outline: 2px solid var(--color-text-primary);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 640px) {
+    .slider-nav {
+      width: 40px;
+      height: 40px;
+    }
+
+    .slider-nav svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+</style>
+

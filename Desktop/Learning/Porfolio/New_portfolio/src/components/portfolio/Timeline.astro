@@ -1,0 +1,102 @@
+---
+interface TimelineItem {
+  date: string;
+  title: string;
+  description: string;
+}
+
+interface Props {
+  items: TimelineItem[];
+  title?: string;
+}
+
+const { items, title = 'Timeline' } = Astro.props;
+---
+
+<div class="timeline">
+  {title && <h3 class="timeline-title">{title}</h3>}
+  <div class="timeline-list">
+    {items.map((item, index) => (
+      <div class="timeline-item">
+        <div class="timeline-marker"></div>
+        <div class="timeline-content">
+          <div class="timeline-date">{item.date}</div>
+          <h4 class="timeline-item-title">{item.title}</h4>
+          <p class="timeline-description">{item.description}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .timeline {
+    margin: var(--space-8) 0;
+  }
+
+  .timeline-title {
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--space-6);
+    color: var(--color-text-primary);
+  }
+
+  .timeline-list {
+    position: relative;
+    padding-left: var(--space-8);
+  }
+
+  .timeline-list::before {
+    content: '';
+    position: absolute;
+    left: 0.5rem;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: var(--color-border);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: var(--space-8);
+    padding-left: var(--space-6);
+  }
+
+  .timeline-marker {
+    position: absolute;
+    left: -1.5rem;
+    top: 0.25rem;
+    width: 1rem;
+    height: 1rem;
+    background-color: var(--color-text-primary);
+    border: 3px solid var(--color-background);
+    border-radius: var(--radius-full);
+    z-index: 1;
+  }
+
+  .timeline-content {
+    background-color: var(--color-surface);
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+  }
+
+  .timeline-date {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-primary);
+    font-weight: 600;
+    margin-bottom: var(--space-2);
+  }
+
+  .timeline-item-title {
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--space-2);
+    color: var(--color-text-primary);
+  }
+
+  .timeline-description {
+    color: var(--color-text-secondary);
+    line-height: var(--leading-relaxed);
+    margin: 0;
+  }
+</style>
+

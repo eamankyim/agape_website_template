@@ -1,0 +1,51 @@
+---
+interface Props {
+  technologies: string[];
+  title?: string;
+}
+
+const { technologies, title = 'Technologies Used' } = Astro.props;
+---
+
+<div class="tech-stack">
+  {title && <h3 class="tech-stack-title">{title}</h3>}
+  <div class="tech-list">
+    {technologies.map((tech) => (
+      <span class="tech-badge">{tech}</span>
+    ))}
+  </div>
+</div>
+
+<style>
+  .tech-stack {
+    margin: var(--space-8) 0;
+    padding: var(--space-6);
+    background-color: var(--color-surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+  }
+
+  .tech-stack-title {
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--space-4);
+    color: var(--color-text-primary);
+  }
+
+  .tech-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .tech-badge {
+    display: inline-block;
+    padding: var(--space-2) var(--space-4);
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    border: 1px solid var(--color-text-primary);
+  }
+</style>
+

@@ -1,0 +1,71 @@
+---
+interface Props {
+  step: number;
+  title: string;
+  description: string;
+  icon?: string;
+}
+
+const { step, title, description, icon } = Astro.props;
+---
+
+<div class="process-step">
+  <div class="step-header">
+    <div class="step-number">{step}</div>
+    {icon && <div class="step-icon">{icon}</div>}
+  </div>
+  <h3 class="step-title">{title}</h3>
+  <p class="step-description">{description}</p>
+</div>
+
+<style>
+  .process-step {
+    padding: var(--space-6);
+    background-color: var(--color-surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+  }
+
+  .process-step:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+
+  .step-number {
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-accent);
+    color: var(--color-background);
+    border-radius: var(--radius-full);
+    font-weight: 700;
+    font-size: var(--font-size-lg);
+  }
+
+  .step-icon {
+    font-size: var(--font-size-2xl);
+  }
+
+  .step-title {
+    font-size: var(--font-size-xl);
+    margin-bottom: var(--space-3);
+    color: var(--color-text-primary);
+  }
+
+  .step-description {
+    color: var(--color-text-secondary);
+    line-height: var(--leading-relaxed);
+    margin: 0;
+  }
+</style>
+

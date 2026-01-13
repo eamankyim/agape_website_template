@@ -1,0 +1,90 @@
+---
+import '../../styles/global.css';
+import { ViewTransitions } from 'astro:transitions';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const {
+  title,
+  description = 'UX/UI Designer & Fullstack Developer combining design thinking with technical expertise to build user-centered products.',
+  ogImage = '/og-image.jpg',
+} = Astro.props;
+
+const fullTitle = `${title} | Eric Amankyim - UX/UI Designer`;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL.href} />
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    
+    <!-- Canonical -->
+    <link rel="canonical" href={canonicalURL.href} />
+    
+    <ViewTransitions />
+    
+    <!-- Structured Data -->
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        name: 'Eric Amankyim',
+        jobTitle: 'UX/UI Designer & Fullstack Developer',
+        email: 'eamankyim@gmail.com',
+        telephone: '+233 555 155 972',
+        url: Astro.site?.href || canonicalURL.href,
+        sameAs: [
+          'https://www.linkedin.com/in/eric-amankyim',
+        ],
+      })}
+    ></script>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <Header />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  main {
+    flex: 1;
+  }
+</style>
+

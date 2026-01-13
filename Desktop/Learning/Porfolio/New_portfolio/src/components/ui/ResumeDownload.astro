@@ -1,0 +1,88 @@
+---
+interface Props {
+  resumeUrl?: string;
+  variant?: 'button' | 'link';
+}
+
+const { resumeUrl = '/resume.pdf', variant = 'button' } = Astro.props;
+---
+
+{variant === 'button' ? (
+  <a
+    href={resumeUrl}
+    download
+    class="resume-download-btn"
+    aria-label="Download resume as PDF"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+      <polyline points="7 10 12 15 17 10"></polyline>
+      <line x1="12" y1="15" x2="12" y2="3"></line>
+    </svg>
+    Download Resume
+  </a>
+) : (
+  <a
+    href={resumeUrl}
+    download
+    class="resume-download-link"
+    aria-label="Download resume as PDF"
+  >
+    Download Resume (PDF)
+  </a>
+)}
+
+<style>
+  .resume-download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-6);
+    background-color: var(--color-accent);
+    color: var(--color-background);
+    border-radius: var(--radius-md);
+    font-weight: 500;
+    text-decoration: none;
+    transition: all var(--transition-base);
+    border: 2px solid transparent;
+  }
+
+  .resume-download-btn:hover {
+    background-color: var(--color-accent-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .resume-download-btn:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  .resume-download-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .resume-download-link {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: color var(--transition-base);
+  }
+
+  .resume-download-link:hover {
+    color: var(--color-accent-hover);
+  }
+</style>
+

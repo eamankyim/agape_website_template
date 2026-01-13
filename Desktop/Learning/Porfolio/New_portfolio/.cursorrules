@@ -1,0 +1,456 @@
+# Cursor Rules: Senior UX/UI Designer Portfolio (Astro)
+
+## Project Overview
+Building a senior-level UX/UI designer portfolio using Astro, emphasizing storytelling, case studies, and design thinking process.
+
+## Core Principles
+
+### Design Philosophy
+- **Story-driven**: Every project should tell a compelling story with clear problem, process, and impact
+- **User-centric showcase**: Demonstrate UX thinking, not just visual polish
+- **Professional credibility**: Showcase senior-level strategic thinking and business impact
+- **Memorable experience**: Create a unique, engaging interface that reflects design personality
+
+### Technical Philosophy
+- **Performance first**: Portfolio should load instantly (sub-1s LCP)
+- **Accessibility mandatory**: WCAG 2.1 AA minimum (AAA preferred)
+- **Progressive enhancement**: Core content accessible without JavaScript
+- **Mobile-first responsive**: Flawless experience on all devices
+
+---
+
+## Astro-Specific Rules
+
+### Project Structure
+```
+src/
+├── components/
+│   ├── portfolio/     # Case study components
+│   ├── ui/            # Reusable UI components
+│   └── layout/        # Layout components
+├── pages/
+│   ├── work/          # Individual case studies
+│   └── index.astro    # Homepage
+├── styles/
+│   ├── global.css     # Global styles
+│   └── tokens.css     # Design tokens
+└── content/
+    └── projects/      # MDX project content
+```
+
+### Component Guidelines
+- Use `.astro` components for static content
+- Use framework components (React/Vue/Svelte) only for interactive features
+- Prefer Astro's built-in `<Image>` component for all images
+- Keep components small and single-purpose
+- Use Astro.props for type-safe component props
+
+### Content Management
+- Store case studies in MDX format in `src/content/projects/`
+- Define content collections for type safety:
+  ```typescript
+  import { defineCollection, z } from 'astro:content';
+  
+  const projectsCollection = defineCollection({
+    schema: z.object({
+      title: z.string(),
+      role: z.string(),
+      company: z.string(),
+      year: z.number(),
+      tags: z.array(z.string()),
+      featured: z.boolean(),
+      thumbnail: z.string(),
+      summary: z.string()
+    })
+  });
+  ```
+
+### Performance Optimization
+- Use `loading="lazy"` for below-fold images
+- Implement view transitions with `<ViewTransitions />` for smooth page changes
+- Minimize JavaScript: Only ship interactive JS where necessary
+- Use Astro's partial hydration (`client:load`, `client:idle`, `client:visible`)
+- Optimize images: WebP/AVIF with multiple sizes
+
+---
+
+## Design System Rules
+
+### Typography
+```css
+/* Define clear type scale */
+--font-size-xs: 0.75rem;    /* 12px */
+--font-size-sm: 0.875rem;   /* 14px */
+--font-size-base: 1rem;     /* 16px */
+--font-size-lg: 1.125rem;   /* 18px */
+--font-size-xl: 1.25rem;    /* 20px */
+--font-size-2xl: 1.5rem;    /* 24px */
+--font-size-3xl: 1.875rem;  /* 30px */
+--font-size-4xl: 2.25rem;   /* 36px */
+--font-size-5xl: 3rem;      /* 48px */
+
+/* Line heights */
+--leading-tight: 1.25;
+--leading-normal: 1.5;
+--leading-relaxed: 1.75;
+```
+
+### Spacing System
+Use consistent 8px base unit:
+```css
+--space-1: 0.5rem;   /* 8px */
+--space-2: 1rem;     /* 16px */
+--space-3: 1.5rem;   /* 24px */
+--space-4: 2rem;     /* 32px */
+--space-6: 3rem;     /* 48px */
+--space-8: 4rem;     /* 64px */
+--space-12: 6rem;    /* 96px */
+--space-16: 8rem;    /* 128px */
+```
+
+### Color Palette
+- Define semantic color tokens (not just raw colors)
+- Use CSS custom properties for theming
+- Ensure 4.5:1 contrast ratio minimum for text
+- Consider dark mode from the start
+
+```css
+--color-text-primary: ...;
+--color-text-secondary: ...;
+--color-background: ...;
+--color-surface: ...;
+--color-accent: ...;
+--color-accent-hover: ...;
+```
+
+---
+
+## Portfolio Content Rules
+
+### Case Study Structure
+Each case study MUST include:
+
+1. **Hero/Overview**
+   - Project title
+   - Company/client
+   - Your role
+   - Timeline
+   - Impact metrics (if available)
+   - Hero image/video
+
+2. **Context**
+   - Problem statement
+   - Business objectives
+   - User needs
+   - Constraints
+
+3. **Process** (Most Important Section)
+   - Research methodology
+   - Key insights
+   - Ideation approach
+   - Design decisions and rationale
+   - Iterations and learnings
+   - Collaboration details
+
+4. **Solution**
+   - Final designs with annotations
+   - User flows
+   - Key features explained
+   - Design system contributions
+
+5. **Impact**
+   - Quantitative results (metrics)
+   - Qualitative feedback
+   - Lessons learned
+   - What you'd do differently
+
+### Image Guidelines
+- Show process, not just final designs (sketches, wireframes, iterations)
+- Annotate designs to explain decisions
+- Include before/after comparisons
+- Show team collaboration (whiteboards, workshops)
+- Use high-quality mockups but avoid overuse
+- Optimize all images: max width 2400px, quality 85%
+
+### Writing Guidelines
+- Use active voice and first person ("I conducted..." not "Research was conducted...")
+- Be specific: "Reduced checkout time by 40%" not "Improved checkout"
+- Show strategic thinking: Connect design decisions to business goals
+- Be honest about constraints and trade-offs
+- Keep paragraphs short (3-4 sentences max)
+- Use clear section headers with visual hierarchy
+
+---
+
+## Accessibility Requirements
+
+### Mandatory Standards
+- All interactive elements keyboard accessible
+- Logical tab order throughout
+- ARIA labels for icon-only buttons
+- Sufficient color contrast (4.5:1 for text, 3:1 for UI)
+- Descriptive alt text for all images
+- Skip to main content link
+- Focus indicators always visible
+- No autoplay videos with sound
+
+### Testing Checklist
+- [ ] Test with keyboard only navigation
+- [ ] Test with screen reader (VoiceOver/NVDA)
+- [ ] Run axe DevTools
+- [ ] Check color contrast
+- [ ] Test with 200% zoom
+- [ ] Verify reduced motion preferences respected
+
+```css
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+```
+
+---
+
+## Code Quality Standards
+
+### CSS/Styling
+- Use CSS custom properties for all design tokens
+- BEM or utility-first methodology (Tailwind optional)
+- Mobile-first media queries
+- Avoid deep nesting (max 3 levels)
+- Group related properties
+- Comment complex layouts
+
+### Component Structure
+```astro
+---
+// 1. Imports
+import Layout from '../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+
+// 2. Type definitions
+interface Props {
+  title: string;
+  description?: string;
+}
+
+// 3. Props destructuring
+const { title, description = '' } = Astro.props;
+
+// 4. Data fetching
+const projects = await getCollection('projects');
+
+// 5. Logic
+const featured = projects.filter(p => p.data.featured);
+---
+
+<!-- 6. Template -->
+<Layout title={title}>
+  <!-- Component markup -->
+</Layout>
+
+<style>
+  /* 7. Scoped styles */
+</style>
+```
+
+### Performance Budgets
+- First Contentful Paint: < 1.5s
+- Largest Contentful Paint: < 2.5s
+- Total Blocking Time: < 200ms
+- Cumulative Layout Shift: < 0.1
+- Time to Interactive: < 3.5s
+
+---
+
+## SEO Requirements
+
+### Meta Tags (Every Page)
+```astro
+<head>
+  <title>{title} | Your Name - UX/UI Designer</title>
+  <meta name="description" content={description} />
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:type" content="website" />
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+  
+  <!-- Canonical -->
+  <link rel="canonical" href={Astro.url.href} />
+</head>
+```
+
+### Content SEO
+- Descriptive, keyword-rich page titles
+- Unique meta descriptions (150-160 characters)
+- Semantic HTML structure (proper heading hierarchy)
+- Internal linking between case studies
+- Image alt text that's descriptive and keyword-aware
+- Schema.org markup for portfolio items
+
+---
+
+## Animation & Interaction Guidelines
+
+### Micro-interactions
+- Smooth hover states (200-300ms transitions)
+- Button states: default, hover, active, disabled
+- Loading states for async actions
+- Success/error feedback
+- Skeleton screens for loading content
+
+### Page Transitions
+```astro
+---
+import { ViewTransitions } from 'astro:transitions';
+---
+<head>
+  <ViewTransitions />
+</head>
+```
+
+### Animation Principles
+- Duration: 200-400ms for micro, 500-800ms for major
+- Easing: `cubic-bezier(0.4, 0.0, 0.2, 1)` for standard
+- Purpose: Every animation should communicate or guide
+- Respect `prefers-reduced-motion`
+
+---
+
+## Homepage Requirements
+
+Must include:
+1. **Hero Section**
+   - Name and headline (what you do, who for)
+   - Current role/availability
+   - Call-to-action
+   - Visual that represents your style
+
+2. **Featured Work**
+   - 3-5 best case studies
+   - Large, engaging thumbnails
+   - Project title, company, your role
+   - Brief impact statement
+
+3. **About Section**
+   - Your design philosophy
+   - Key skills and approach
+   - What makes you different
+   - Photo (optional but recommended)
+
+4. **Contact/Footer**
+   - Email, LinkedIn, other relevant links
+   - Availability status
+   - Download resume option
+
+---
+
+## File Naming Conventions
+
+### Images
+- Descriptive, kebab-case: `project-name-hero-image.jpg`
+- Include dimension in filename if multiple sizes: `logo-large.svg`
+
+### Components
+- PascalCase for components: `ProjectCard.astro`
+- kebab-case for utility files: `format-date.ts`
+
+### Pages/Routes
+- Lowercase, hyphenated: `case-study.astro`
+- Use folder structure for nested routes
+
+---
+
+## Testing Checklist
+
+Before deploying:
+- [ ] All images optimized and have alt text
+- [ ] All links work (internal and external)
+- [ ] Mobile responsive on all breakpoints
+- [ ] Cross-browser testing (Chrome, Firefox, Safari)
+- [ ] Lighthouse score 90+ on all metrics
+- [ ] Accessibility audit passed
+- [ ] Form validation working (if applicable)
+- [ ] 404 page exists and styled
+- [ ] Loading states implemented
+- [ ] Meta tags populated
+- [ ] Favicon and app icons present
+
+---
+
+## Don'ts (Common Portfolio Mistakes)
+
+### Content
+- ❌ Don't show only final designs without process
+- ❌ Don't use vague language ("improved UX", "increased engagement")
+- ❌ Don't skip showing failed iterations or learnings
+- ❌ Don't overwhelm with too many projects (quality > quantity)
+- ❌ Don't forget to explain your specific role in team projects
+
+### Design
+- ❌ Don't use trendy effects that harm usability
+- ❌ Don't auto-play video/audio
+- ❌ Don't use low-contrast text
+- ❌ Don't create mystery navigation
+- ❌ Don't sacrifice performance for aesthetics
+
+### Technical
+- ❌ Don't use JavaScript when CSS will do
+- ❌ Don't ignore mobile users
+- ❌ Don't forget loading states
+- ❌ Don't skip image optimization
+- ❌ Don't forget error states
+
+---
+
+## Deployment
+
+### Recommended Hosts
+- Netlify (excellent for Astro)
+- Vercel
+- Cloudflare Pages
+
+### Pre-deployment
+```bash
+# Build and preview
+npm run build
+npm run preview
+
+# Check bundle size
+npm run build -- --stats
+
+# Validate links
+# Use tool like broken-link-checker
+```
+
+### Custom Domain
+- Use your own domain (yourname.com or yourname.design)
+- Ensure HTTPS enabled
+- Setup redirects for www/non-www
+
+---
+
+## Maintenance
+
+### Regular Updates
+- Keep Astro and dependencies updated
+- Refresh projects every 6-12 months
+- Remove outdated work as you add new
+- Monitor analytics to see what resonates
+- Test on new browser versions
+
+### Analytics (Optional)
+- Use privacy-friendly analytics (Plausible, Fathom)
+- Track which projects get most views
+- Monitor performance metrics over time

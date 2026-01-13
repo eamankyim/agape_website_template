@@ -1,0 +1,129 @@
+---
+import { getCollection } from 'astro:content';
+
+interface Props {
+  currentTag?: string;
+}
+
+const { currentTag } = Astro.props;
+
+// Get all unique tags from projects
+const projects = await getCollection('projects');
+const allTags = Array.from(
+  new Set(projects.flatMap((p) => p.data.tags))
+).sort();
+---
+
+<div class="project-filter">
+  <button
+    class={`filter-button ${!currentTag ? 'active' : ''}`}
+    data-tag="all"
+    aria-label="Show all projects"
+  >
+    All
+  </button>
+  {allTags.map((tag) => (
+    <button
+      class={`filter-button ${currentTag === tag ? 'active' : ''}`}
+      data-tag={tag}
+      aria-label={`Filter by ${tag}`}
+    >
+      {tag}
+    </button>
+  ))}
+</div>
+
+<script>
+  // Client-side filtering
+  document.addEventListener('DOMContentLoaded', () => {
+    const filterButtons = document.querySelectorAll('.filter-button');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const tag = button.getAttribute('data-tag');
+
+        // Update active state
+        filterButtons.forEach((btn) => btn.classList.remove('active'));
+        button.classList.add('active');
+
+        // Filter projects
+        projectCards.forEach((card) => {
+          if (tag === 'all') {
+            card.style.display = '';
+          } else {
+            const cardTags = Array.from(
+              card.querySelectorAll('.tag')
+            ).map((t) => t.textContent?.trim());
+            if (cardTags.includes(tag)) {
+              card.style.display = '';
+            } else {
+              card.style.display = 'none';
+            }
+          }
+        });
+
+        // Update URL without page reload
+        const url = new URL(window.location);
+        if (tag === 'all') {
+          url.searchParams.delete('tag');
+        } else {
+          url.searchParams.set('tag', tag);
+        }
+        window.history.pushState({}, '', url);
+      });
+    });
+
+    // Handle initial tag from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialTag = urlParams.get('tag');
+    if (initialTag) {
+      const button = document.querySelector(
+        `[data-tag="${initialTag}"]`
+      ) as HTMLButtonElement;
+      if (button) {
+        button.click();
+      }
+    }
+  });
+</script>
+
+<style>
+  .project-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-8);
+    justify-content: center;
+  }
+
+  .filter-button {
+    padding: var(--space-2) var(--space-4);
+    background-color: var(--color-surface);
+    color: var(--color-text-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-base);
+  }
+
+  .filter-button:hover {
+    background-color: var(--color-surface-elevated);
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .filter-button.active {
+    background-color: var(--color-accent);
+    color: var(--color-background);
+    border-color: var(--color-accent);
+  }
+
+  .filter-button:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+</style>
+

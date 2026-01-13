@@ -1,0 +1,70 @@
+---
+interface Props {
+  quote: string;
+  author?: string;
+  role?: string;
+}
+
+const { quote, author, role } = Astro.props;
+---
+
+<blockquote class="quote-block">
+  <p class="quote-text">"{quote}"</p>
+  {(author || role) && (
+    <footer class="quote-footer">
+      {author && <cite class="quote-author">{author}</cite>}
+      {role && <span class="quote-role">{role}</span>}
+    </footer>
+  )}
+</blockquote>
+
+<style>
+  .quote-block {
+    margin: var(--space-8) 0;
+    padding: var(--space-8);
+    background-color: var(--color-surface);
+    border-left: 4px solid var(--color-text-primary);
+    border-radius: var(--radius-md);
+    position: relative;
+  }
+
+  .quote-block::before {
+    content: '"';
+    position: absolute;
+    top: var(--space-4);
+    left: var(--space-6);
+    font-size: 4rem;
+    color: var(--color-text-primary);
+    opacity: 0.2;
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+
+  .quote-text {
+    font-size: var(--font-size-xl);
+    line-height: var(--leading-relaxed);
+    color: var(--color-text-primary);
+    font-style: italic;
+    margin: 0 0 var(--space-4) 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .quote-footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .quote-author {
+    font-weight: 600;
+    color: var(--color-text-primary);
+    font-style: normal;
+  }
+
+  .quote-role {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+  }
+</style>
+

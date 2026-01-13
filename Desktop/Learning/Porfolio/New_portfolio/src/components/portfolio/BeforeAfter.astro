@@ -1,0 +1,111 @@
+---
+interface Props {
+  before: {
+    image: string;
+    label: string;
+    description?: string;
+  };
+  after: {
+    image: string;
+    label: string;
+    description?: string;
+  };
+  title?: string;
+}
+
+const { before, after, title = 'Before & After' } = Astro.props;
+---
+
+<div class="before-after">
+  {title && <h3 class="before-after-title">{title}</h3>}
+  <div class="comparison-grid">
+    <div class="comparison-item">
+      <div class="comparison-label before-label">{before.label}</div>
+      <img
+        src={before.image}
+        alt={before.description || `Before: ${before.label}`}
+        class="comparison-image"
+        loading="lazy"
+      />
+      {before.description && (
+        <p class="comparison-description">{before.description}</p>
+      )}
+    </div>
+    <div class="comparison-item">
+      <div class="comparison-label after-label">{after.label}</div>
+      <img
+        src={after.image}
+        alt={after.description || `After: ${after.label}`}
+        class="comparison-image"
+        loading="lazy"
+      />
+      {after.description && (
+        <p class="comparison-description">{after.description}</p>
+      )}
+    </div>
+  </div>
+</div>
+
+<style>
+  .before-after {
+    margin: var(--space-8) 0;
+  }
+
+  .before-after-title {
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--space-6);
+    text-align: center;
+    color: var(--color-text-primary);
+  }
+
+  .comparison-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 768px) {
+    .comparison-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .comparison-item {
+    background-color: var(--color-surface);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+  }
+
+  .comparison-label {
+    padding: var(--space-3) var(--space-4);
+    font-weight: 600;
+    font-size: var(--font-size-sm);
+    text-align: center;
+  }
+
+  .before-label {
+    background-color: var(--color-text-primary);
+    color: var(--color-background);
+  }
+
+  .after-label {
+    background-color: var(--color-text-secondary);
+    color: var(--color-background);
+  }
+
+  .comparison-image {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .comparison-description {
+    padding: var(--space-4);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin: 0;
+    line-height: var(--leading-relaxed);
+  }
+</style>
+

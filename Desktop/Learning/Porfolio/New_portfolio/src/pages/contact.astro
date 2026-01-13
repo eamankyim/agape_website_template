@@ -1,0 +1,274 @@
+---
+import Layout from '../components/layout/Layout.astro';
+import ContactForm from '../components/ui/ContactForm.astro';
+---
+
+<Layout
+  title="Contact - Eric Amankyim"
+  description="Get in touch with Eric Amankyim. Open to new opportunities, contract work, and conversations about design and technology."
+>
+  <section class="contact-page">
+    <div class="container">
+      <div class="page-header">
+        <h1 class="page-title">Let's Work Together</h1>
+        <p class="page-subtitle">
+          I'm always interested in discussing new opportunities, whether it's
+          a full-time role, contract work, or just a conversation about design
+          and technology.
+        </p>
+      </div>
+
+      <div class="contact-content">
+        <div class="contact-info-section">
+          <h2>Get In Touch</h2>
+          <p>
+            Feel free to reach out via email, phone, or LinkedIn. I typically
+            respond within 24 hours.
+          </p>
+
+          <div class="contact-methods">
+            <div class="contact-method">
+              <div class="contact-icon">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </div>
+              <div class="contact-details">
+                <h3>Email</h3>
+                <a href="mailto:eamankyim@gmail.com">eamankyim@gmail.com</a>
+              </div>
+            </div>
+
+            <div class="contact-method">
+              <div class="contact-icon">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+              </div>
+              <div class="contact-details">
+                <h3>Phone</h3>
+                <a href="tel:+233555155972">+233 555 155 972</a>
+              </div>
+            </div>
+
+            <div class="contact-method">
+              <div class="contact-icon">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect x="2" y="9" width="4" height="12"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+              </div>
+              <div class="contact-details">
+                <h3>LinkedIn</h3>
+                <a
+                  href="https://www.linkedin.com/in/eric-amankyim"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Connect with me
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="availability-badge">
+            <span class="badge-dot"></span>
+            <span>Open to new opportunities</span>
+          </div>
+        </div>
+
+        <div class="contact-form-section">
+          <h2>Send a Message</h2>
+          <p>
+            Prefer to send a message? Fill out the form below and I'll get back
+            to you as soon as possible.
+          </p>
+          <ContactForm />
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .contact-page {
+    padding: var(--space-16) var(--space-4) var(--space-12);
+  }
+
+  @media (min-width: 768px) {
+    .contact-page {
+      padding: var(--space-20) var(--space-6) var(--space-16);
+    }
+  }
+
+  .page-header {
+    max-width: 700px;
+    margin: 0 auto var(--space-12);
+    text-align: center;
+  }
+
+  .page-title {
+    font-size: var(--font-size-5xl);
+    margin-bottom: var(--space-4);
+  }
+
+  @media (min-width: 768px) {
+    .page-title {
+      font-size: var(--font-size-6xl);
+    }
+  }
+
+  .page-subtitle {
+    font-size: var(--font-size-xl);
+    color: var(--color-text-secondary);
+    line-height: var(--leading-relaxed);
+  }
+
+  .contact-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+  }
+
+  @media (min-width: 1024px) {
+    .contact-content {
+      grid-template-columns: 1fr 1.5fr;
+    }
+  }
+
+  .contact-info-section,
+  .contact-form-section {
+    padding: var(--space-8);
+    background-color: var(--color-surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+  }
+
+  .contact-info-section h2,
+  .contact-form-section h2 {
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--space-4);
+    color: var(--color-text-primary);
+  }
+
+  .contact-info-section p,
+  .contact-form-section p {
+    color: var(--color-text-secondary);
+    line-height: var(--leading-relaxed);
+    margin-bottom: var(--space-6);
+  }
+
+  .contact-methods {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    margin-bottom: var(--space-8);
+  }
+
+  .contact-method {
+    display: flex;
+    gap: var(--space-4);
+    align-items: flex-start;
+  }
+
+  .contact-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-accent-light);
+    color: var(--color-accent);
+    border-radius: var(--radius-md);
+    flex-shrink: 0;
+  }
+
+  .contact-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .contact-details h3 {
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    margin-bottom: var(--space-1);
+    color: var(--color-text-primary);
+  }
+
+  .contact-details a {
+    color: var(--color-text-primary);
+    text-decoration: none;
+    transition: color var(--transition-base);
+  }
+
+  .contact-details a:hover {
+    color: var(--color-text-secondary);
+    text-decoration: underline;
+  }
+
+  .availability-badge {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    background-color: var(--color-text-primary);
+    color: var(--color-background);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+  }
+
+  .badge-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--color-background);
+    border-radius: var(--radius-full);
+    display: inline-block;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+</style>
+

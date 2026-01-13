@@ -1,0 +1,304 @@
+---
+import Layout from '../../components/layout/Layout.astro';
+import { getCollection } from 'astro:content';
+import Button from '../../components/ui/Button.astro';
+import SocialShare from '../../components/ui/SocialShare.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await project.render();
+const projectUrl = `${Astro.site}work/${project.slug}`;
+---
+
+<Layout
+  title={project.data.title}
+  description={project.data.summary}
+  ogImage={project.data.heroImage || project.data.thumbnail}
+>
+  <article class="case-study">
+    <!-- Hero Section -->
+    <section class="case-hero">
+      <div class="container">
+        <div class="case-hero-content">
+          <div class="case-meta">
+            <span class="case-company">{project.data.company}</span>
+            <span class="case-year">{project.data.year}</span>
+          </div>
+          <h1 class="case-title">{project.data.title}</h1>
+          <p class="case-role">Role: {project.data.role}</p>
+          <p class="case-summary">{project.data.summary}</p>
+          <div class="case-links">
+            {project.data.website && (
+              <Button
+                href={project.data.website}
+                variant="primary"
+                size="md"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Website →
+              </Button>
+            )}
+            {project.data.webApp && (
+              <Button
+                href={project.data.webApp}
+                variant="outline"
+                size="md"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Web App →
+              </Button>
+            )}
+            {project.data.mobileApp && (
+              <Button
+                href={project.data.mobileApp}
+                variant="outline"
+                size="md"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Mobile App →
+              </Button>
+            )}
+          </div>
+          {project.data.impact && (
+            <div class="case-impact">
+              <div class="impact-chips">
+                {project.data.impact.metric && (
+                  <span class="impact-chip">{project.data.impact.metric}</span>
+                )}
+                {project.data.impact.description && (
+                  <span class="impact-chip">{project.data.impact.description}</span>
+                )}
+              </div>
+            </div>
+          )}
+          <div class="case-tags">
+            {project.data.tags.map((tag) => (
+              <span class="tag">{tag}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Case Study Content -->
+    <section class="case-content">
+      <div class="container">
+        <div class="case-content-wrapper">
+          <Content />
+        </div>
+      </div>
+    </section>
+
+    <!-- Social Share -->
+    <section class="case-share">
+      <div class="container">
+        <SocialShare
+          url={projectUrl}
+          title={project.data.title}
+          description={project.data.summary}
+        />
+      </div>
+    </section>
+
+    <!-- Navigation -->
+    <section class="case-navigation">
+      <div class="container">
+        <Button href="/" variant="outline" size="md">
+          ← Back to Work
+        </Button>
+      </div>
+    </section>
+  </article>
+</Layout>
+
+<style>
+  .case-study {
+    min-height: 100vh;
+  }
+
+  /* Case Hero */
+  .case-hero {
+    padding: var(--space-16) var(--space-4) var(--space-12);
+    background: var(--color-background);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  @media (min-width: 768px) {
+    .case-hero {
+      padding: var(--space-20) var(--space-6) var(--space-16);
+    }
+  }
+
+  .case-hero-content {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .case-meta {
+    display: flex;
+    gap: var(--space-4);
+    margin-bottom: var(--space-4);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-tertiary);
+  }
+
+  .case-title {
+    font-size: var(--font-size-5xl);
+    margin-bottom: var(--space-4);
+    line-height: var(--leading-tight);
+  }
+
+  @media (min-width: 768px) {
+    .case-title {
+      font-size: var(--font-size-6xl);
+    }
+  }
+
+  .case-role {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-4);
+  }
+
+  .case-summary {
+    font-size: var(--font-size-xl);
+    color: var(--color-text-secondary);
+    line-height: var(--leading-relaxed);
+    margin-bottom: var(--space-8);
+  }
+
+  .case-impact {
+    margin: var(--space-8) 0;
+  }
+
+  .impact-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .impact-chip {
+    display: inline-block;
+    padding: var(--space-2) var(--space-4);
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-text-primary);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+  }
+
+  .case-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-6);
+  }
+
+  .tag {
+    display: inline-block;
+    padding: var(--space-1) var(--space-3);
+    background-color: var(--color-surface-elevated);
+    color: var(--color-text-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+  }
+
+  /* Case Content */
+  .case-content {
+    padding: var(--space-12) var(--space-4);
+  }
+
+  @media (min-width: 768px) {
+    .case-content {
+      padding: var(--space-16) var(--space-6);
+    }
+  }
+
+  .case-content-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .case-content-wrapper :global(h2) {
+    font-size: var(--font-size-3xl);
+    margin-top: var(--space-12);
+    margin-bottom: var(--space-6);
+    padding-bottom: var(--space-4);
+    border-bottom: 2px solid var(--color-border);
+  }
+
+  .case-content-wrapper :global(h3) {
+    font-size: var(--font-size-2xl);
+    margin-top: var(--space-8);
+    margin-bottom: var(--space-4);
+  }
+
+  .case-content-wrapper :global(p) {
+    font-size: var(--font-size-lg);
+    line-height: var(--leading-relaxed);
+    margin-bottom: var(--space-6);
+    color: var(--color-text-secondary);
+  }
+
+  .case-content-wrapper :global(ul),
+  .case-content-wrapper :global(ol) {
+    margin-bottom: var(--space-6);
+    padding-left: var(--space-6);
+  }
+
+  .case-content-wrapper :global(li) {
+    margin-bottom: var(--space-3);
+    line-height: var(--leading-relaxed);
+    color: var(--color-text-secondary);
+  }
+
+  .case-content-wrapper :global(strong) {
+    color: var(--color-text-primary);
+    font-weight: 600;
+  }
+
+  .case-content-wrapper :global(code) {
+    background-color: var(--color-surface);
+    padding: 0.125rem 0.375rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.9em;
+  }
+
+  /* Case Share */
+  .case-share {
+    padding: var(--space-8) var(--space-4);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  @media (min-width: 768px) {
+    .case-share {
+      padding: var(--space-12) var(--space-6);
+    }
+  }
+
+  /* Case Navigation */
+  .case-navigation {
+    padding: var(--space-8) var(--space-4);
+  }
+
+  @media (min-width: 768px) {
+    .case-navigation {
+      padding: var(--space-12) var(--space-6);
+    }
+  }
+</style>
+
